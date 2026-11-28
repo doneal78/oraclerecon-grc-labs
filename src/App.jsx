@@ -167,7 +167,8 @@ function App() {
           </div>
           <div className="cert-banner">
             <div className="cert-banner-text">
-              <h3>ISO/IEC 42001:2023 Lead Auditor (Mastermind Assurance), in progress</h3>
+              <h3>ISO/IEC 42001:2023 Lead Auditor</h3>
+              <p>Certificate of Competency earned through training and a skills-based exam. Mastermind Assurance - Issued November 2026</p>
             </div>
           </div>
         </div>
