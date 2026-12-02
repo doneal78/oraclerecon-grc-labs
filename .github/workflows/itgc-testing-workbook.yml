@@ -1,0 +1,43 @@
+name: ITGC Lynis control tests
+
+# GitHub only loads workflow files from .github/workflows at the repo root.
+# The scan logic lives in itgc-testing-workbook/scripts. This file only starts it.
+# The runner is the throwaway Ubuntu machine GitHub creates for the job.
+# The script has no remote target, so the only host it can scan is that runner.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "itgc-testing-workbook/**"
+      - ".github/workflows/itgc-testing-workbook.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  lynis-scan:
+    name: Scan the ephemeral runner
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v4
+
+      - name: Install Lynis
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y lynis
+
+      - name: Run the two automated control tests
+        run: |
+          python3 itgc-testing-workbook/scripts/run_automated_tests.py \
+            --evidence-dir "${RUNNER_TEMP}/itgc-evidence"
+
+      - name: Upload the redacted evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: itgc-lynis-evidence
+          path: ${{ runner.temp }}/itgc-evidence
+          if-no-files-found: error
