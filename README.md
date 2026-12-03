@@ -1,5 +1,9 @@
 # React + Vite
 
+## Labs in this repo
+
+- [ITGC testing workbook](itgc-testing-workbook/README.md). Ten IT general controls, two Lynis checks with pass/fail rules, sample evidence from a disposable test machine, and a finding with a risk acceptance. Built for the [Jabil IT Compliance Specialist I](https://speedrun-talent-network.com/jobs/it-compliance-specialist-i-jabil-1920a477) role.
+
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
 Currently, two official plugins are available:
